@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Why build a software factory here</title>
+    <meta
+      name="description"
+      content="Why an organization needs a software factory, and why that factory should be built internally rather than left to each team or rented from a vendor."
+    />
+    <meta name="theme-color" content="#f6f3ec" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141210'/%3E%3Crect x='6' y='8' width='4' height='16' fill='%23f6f3ec'/%3E%3Crect x='14' y='12' width='4' height='12' fill='%23c9844a'/%3E%3Crect x='22' y='9' width='4' height='15' fill='%23f6f3ec'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --paper: #f6f3ec;
+        --ink: #141210;
+        --ink-soft: #3a342c;
+        --muted: #5c564c;
+        --line: #d4cdc0;
+        --line-strong: #141210;
+        --accent: #8c3b1c;
+        --accent-ink: #6f2c12;
+        --brass: #c9844a;
+        --night: #161412;
+        --night-text: #f6f3ec;
+        --night-soft: #d9d0c4;
+        --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Liberation Serif", Georgia, serif;
+        --sans: "Liberation Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+        --wrap: min(72rem, calc(100% - 2.5rem));
+        --measure: 62ch;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 6.75rem;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--serif);
+        font-size: 1.125rem;
+        line-height: 1.65;
+        text-rendering: optimizeLegibility;
+      }
+
+      ::selection {
+        background: #ead3c4;
+        color: var(--ink);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      a {
+        color: var(--accent-ink);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.18em;
+      }
+
+      a:hover {
+        color: var(--ink);
+      }
+
+      .skip {
+        position: absolute;
+        left: 1rem;
+        top: -3.5rem;
+        z-index: 5;
+        background: var(--ink);
+        color: var(--paper);
+        padding: 0.45rem 0.7rem;
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        text-decoration: none;
+      }
+
+      .skip:focus {
+        top: 0.75rem;
+      }
+
+      .wrap {
+        width: var(--wrap);
+        margin-inline: auto;
+      }
+
+      .masthead {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--paper);
+        padding-top: 1.15rem;
+        padding-bottom: 0.85rem;
+      }
+
+      .masthead-row {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: end;
+        gap: 1rem;
+      }
+
+      .kicker,
+      .nav,
+      .label,
+      .index,
+      .step-title,
+      .stance-label {
+        font-family: var(--sans);
+      }
+
+      .kicker {
+        margin: 0 0 0.8rem;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .brand {
+        color: var(--ink);
+        text-decoration: none;
+        font-family: var(--serif);
+        font-size: 1.7rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1;
+        text-align: center;
+      }
+
+      .brand:hover {
+        color: var(--accent-ink);
+      }
+
+      .nav {
+        display: flex;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 0.35rem 1rem;
+        font-size: 0.82rem;
+      }
+
+      .nav a {
+        color: var(--ink);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        padding-bottom: 0.05rem;
+      }
+
+      .nav a:hover {
+        border-bottom-color: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .rules {
+        margin-top: 0.85rem;
+        border-top: 1px solid var(--ink);
+        border-bottom: 3px solid var(--ink);
+        height: 7px;
+      }
+
+      .hero {
+        padding: 3.25rem 0 3.5rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(16rem, 0.72fr);
+        gap: 2.5rem;
+        align-items: end;
+      }
+
+      .chapter-grid {
+        display: grid;
+        grid-template-columns: 6.5rem minmax(0, var(--measure)) minmax(12rem, 1fr);
+        column-gap: 2.25rem;
+        align-items: start;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        text-wrap: pretty;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.08;
+        text-wrap: balance;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.45rem, 4.7vw, 3.65rem);
+        max-width: 11em;
+      }
+
+      h1 em {
+        font-style: italic;
+        font-weight: 700;
+      }
+
+      .lede {
+        margin: 1.15rem 0 0;
+        max-width: var(--measure);
+        font-size: 1.2rem;
+        line-height: 1.55;
+        color: var(--ink-soft);
+      }
+
+      .contents {
+        margin-top: 1.75rem;
+      }
+
+      .contents ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem 1.35rem;
+        counter-reset: item;
+      }
+
+      .contents a {
+        font-family: var(--sans);
+        font-size: 0.92rem;
+        color: var(--ink);
+        text-decoration: none;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 0.12rem;
+      }
+
+      .contents a:hover {
+        border-bottom-color: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .contents li {
+        display: flex;
+        gap: 0.45rem;
+        align-items: baseline;
+        counter-increment: item;
+      }
+
+      .contents li::before {
+        content: counter(item, decimal-leading-zero);
+        font-family: var(--sans);
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        color: var(--accent);
+      }
+
+      .definition {
+        background: var(--night);
+        color: var(--night-text);
+        padding: 1.3rem 1.2rem 1.2rem;
+        border-top: 3px solid var(--brass);
+      }
+
+      .definition .label {
+        margin: 0;
+        color: var(--brass);
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .definition .term {
+        margin: 0.45rem 0 0.55rem;
+        font-size: 1.55rem;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+
+      .definition p:last-child {
+        margin: 0;
+        color: var(--night-soft);
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+
+      .chapter {
+        padding: 3.4rem 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .index {
+        margin: 0.35rem 0 0;
+        color: var(--accent);
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .index span {
+        display: block;
+        font-family: var(--serif);
+        font-size: 1.85rem;
+        letter-spacing: -0.03em;
+        text-transform: none;
+        line-height: 1;
+        margin-bottom: 0.35rem;
+      }
+
+      h2 {
+        margin: 0 0 1rem;
+        font-size: clamp(1.75rem, 3vw, 2.3rem);
+        max-width: 16em;
+      }
+
+      .answer {
+        margin: 0 0 1.35rem;
+        max-width: 40rem;
+        font-size: 1.28rem;
+        line-height: 1.45;
+        color: var(--ink);
+      }
+
+      .body p,
+      .note p,
+      .close p {
+        max-width: var(--measure);
+      }
+
+      .body p {
+        margin: 0 0 1rem;
+        color: var(--ink-soft);
+      }
+
+      h3 {
+        margin: 1.8rem 0 0.45rem;
+        font-size: 1.35rem;
+        font-weight: 700;
+      }
+
+      .margin-note {
+        margin: 0.4rem 0 0;
+        padding-top: 0.65rem;
+        border-top: 1px solid var(--line);
+        font-family: var(--sans);
+        font-size: 0.92rem;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+
+      .band .margin-note {
+        border-top-color: rgba(246, 243, 230, 0.28);
+        color: var(--night-soft);
+      }
+
+      .band {
+        background: var(--night);
+        color: var(--night-text);
+        padding: 3.6rem 0 3.8rem;
+      }
+
+      .band h2 {
+        color: var(--night-text);
+        margin-bottom: 0.75rem;
+      }
+
+      .band .answer {
+        color: var(--night-soft);
+        margin-bottom: 2rem;
+      }
+
+      .band .index {
+        color: var(--brass);
+      }
+
+      .steps {
+        list-style: none;
+        margin: 0;
+        padding: 1.4rem 0 0;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 1.25rem;
+        position: relative;
+      }
+
+      .steps::before {
+        content: "";
+        position: absolute;
+        top: 0.42rem;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: rgba(246, 243, 230, 0.28);
+      }
+
+      .steps li {
+        position: relative;
+        padding-top: 1.35rem;
+        margin: 0;
+      }
+
+      .steps li::before {
+        content: "";
+        position: absolute;
+        top: -0.05rem;
+        left: 0;
+        width: 0.62rem;
+        height: 0.62rem;
+        border-radius: 50%;
+        background: var(--brass);
+        box-shadow: 0 0 0 5px var(--night);
+      }
+
+      .step-no {
+        display: block;
+        font-family: var(--sans);
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        color: var(--brass);
+        margin-bottom: 0.35rem;
+      }
+
+      .step-title {
+        display: block;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        margin-bottom: 0.35rem;
+      }
+
+      .steps p {
+        margin: 0;
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        line-height: 1.45;
+        color: var(--night-soft);
+      }
+
+      .band-close {
+        margin: 2rem 0 0;
+        max-width: 46rem;
+        font-size: 1.2rem;
+        line-height: 1.45;
+        color: var(--night-text);
+      }
+
+      .options {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0;
+        margin: 1.6rem 0 1.4rem;
+        border-top: 1px solid var(--ink);
+      }
+
+      .option {
+        padding: 1.15rem 1.25rem 1.35rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .option + .option {
+        padding-left: 1.25rem;
+        border-left: 1px solid var(--line);
+      }
+
+      .option h3 {
+        margin: 0.35rem 0 0.45rem;
+        font-size: 1.4rem;
+      }
+
+      .option p {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 1.02rem;
+        line-height: 1.55;
+      }
+
+      .stance {
+        margin: 0;
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 1.05rem;
+        line-height: 1.35;
+        color: var(--ink);
+      }
+
+      .stance-label {
+        display: block;
+        margin: 0;
+        min-height: 1em;
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .option.ours .stance-label {
+        color: var(--accent);
+      }
+
+      .note {
+        margin: 0.2rem 0 0;
+        padding: 0.15rem 0 0.15rem 1rem;
+        border-left: 3px solid var(--accent);
+        max-width: var(--measure);
+      }
+
+      .note p {
+        margin: 0;
+        color: var(--ink);
+      }
+
+      .close {
+        background: var(--night);
+        color: var(--night-text);
+        padding: 3.6rem 0;
+      }
+
+      .close h2 {
+        color: var(--night-text);
+        max-width: 12em;
+      }
+
+      .close p {
+        margin: 0.9rem 0 0;
+        color: var(--night-soft);
+        font-size: 1.2rem;
+        line-height: 1.5;
+      }
+
+      .site-footer {
+        border-top: 3px solid var(--ink);
+        padding: 1rem 0 1.4rem;
+      }
+
+      .footer-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        align-items: baseline;
+        font-family: var(--sans);
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .footer-row p {
+        margin: 0;
+      }
+
+      .footer-row a {
+        color: var(--ink);
+        font-family: var(--sans);
+      }
+
+      @media (min-width: 981px) {
+        .index {
+          position: sticky;
+          top: 6.5rem;
+        }
+      }
+
+      @media (max-width: 980px) {
+        .masthead-row {
+          grid-template-columns: 1fr;
+          justify-items: start;
+          gap: 0.45rem;
+        }
+
+        .brand {
+          text-align: left;
+          font-size: 1.45rem;
+        }
+
+        .nav {
+          justify-content: flex-start;
+        }
+
+        .hero-grid,
+        .chapter-grid {
+          grid-template-columns: 1fr;
+          row-gap: 1rem;
+        }
+
+        .hero-grid {
+          align-items: start;
+        }
+
+        .margin-note {
+          order: -1;
+          margin-top: 0;
+        }
+
+        .index {
+          display: flex;
+          align-items: baseline;
+          gap: 0.55rem;
+        }
+
+        .index span {
+          font-size: 1.2rem;
+          margin: 0;
+        }
+
+        .options {
+          grid-template-columns: 1fr;
+        }
+
+        .option,
+        .option + .option {
+          padding: 1.1rem 0 1.2rem;
+          border-left: 0;
+        }
+
+        .steps {
+          grid-template-columns: 1fr;
+          gap: 1.15rem;
+          padding-top: 0;
+        }
+
+        .steps::before {
+          top: 0.2rem;
+          bottom: 0.2rem;
+          left: 0.22rem;
+          right: auto;
+          width: 1px;
+          height: auto;
+        }
+
+        .steps li {
+          padding: 0 0 0 1.5rem;
+        }
+
+        .steps li::before {
+          top: 0.28rem;
+          left: 0;
+        }
+      }
+
+      @media (max-width: 640px) {
+        :root {
+          --wrap: min(72rem, calc(100% - 2rem));
+        }
+
+        body {
+          font-size: 1.05rem;
+        }
+
+        .hero {
+          padding-top: 2.2rem;
+        }
+
+        .chapter,
+        .band,
+        .close {
+          padding-block: 2.5rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      @media print {
+        body {
+          background: white;
+          color: black;
+        }
+
+        .skip,
+        .nav,
+        .site-footer a {
+          display: none;
+        }
+
+        .band,
+        .close,
+        .definition {
+          background: white;
+          color: black;
+        }
+
+        .band .answer,
+        .steps p,
+        .definition p:last-child,
+        .close p,
+        .band-close {
+          color: black;
+        }
+
+        a {
+          color: black;
+          text-decoration: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#need">Skip to the case</a>
+    <header class="masthead">
+      <div class="wrap masthead-row">
+        <p class="kicker">Internal brief</p>
+        <a class="brand" href="#top">Software factory</a>
+        <nav class="nav" aria-label="Page">
+          <a href="#need">The case</a>
+          <a href="#sequence">The sequence</a>
+          <a href="#place">Why here</a>
+        </nav>
+      </div>
+      <div class="wrap">
+        <div class="rules" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="kicker">The case</p>
+            <h1 id="page-title">The organization needs <em>one way to ship a change.</em></h1>
+            <p class="lede">
+              Software work has two costs. One is making the change. The other is remembering how this
+              organization allows that change to ship. A software factory is the shared system for the second cost.
+            </p>
+            <nav class="contents" aria-label="On this page">
+              <ol>
+                <li><a href="#need">Why we need one</a></li>
+                <li><a href="#sequence">What it does</a></li>
+                <li><a href="#place">Why build it here</a></li>
+              </ol>
+            </nav>
+          </div>
+          <aside class="definition" aria-label="Definition">
+            <p class="label">Definition</p>
+            <p class="term">Software factory</p>
+            <p>
+              A system the organization owns. A request goes in. The allowed tools run. The repository's checks
+              run. A person reviews the result and decides whether to merge.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="chapter" id="need" aria-labelledby="need-title">
+        <div class="wrap chapter-grid">
+          <p class="index"><span>01</span> Need</p>
+          <div class="body">
+            <h2 id="need-title">Why the organization needs a software factory</h2>
+            <p class="answer">
+              The path to a mergeable change currently lives in people. That path does not scale to the next team,
+              or to an agent.
+            </p>
+            <h3>The path is the scarce thing</h3>
+            <p>
+              Ideas are not the constraint. A repeatable way to turn a request into a change that meets this
+              organization's rules is the constraint.
+            </p>
+            <p>
+              Today that way is scattered. One team knows which review is required. Another knows which tests
+              matter. A third keeps the release steps in a chat thread. A new engineer has to find all of it. An
+              agent has nothing to find unless someone wrote it down for that one repository.
+            </p>
+            <p>
+              The organization pays for this on every change. People wait while someone reconstructs the path.
+              Quality varies because teams use different checks. A lesson stays in the team that learned it.
+            </p>
+            <h3>Agents raise the cost of a missing path</h3>
+            <p>
+              Coding agents can draft changes faster than a team can review them from memory. Speed without a
+              shared definition of done multiplies inconsistency. Human work and agent work need the same checks
+              before anyone is asked to merge.
+            </p>
+            <p>
+              A factory is that shared definition, running. It takes a requested outcome through an isolated
+              checkout, the repository's own checks, and a human review.
+            </p>
+          </div>
+          <p class="margin-note">
+            If the path lives in people, every new engineer and every agent starts without a written path.
+          </p>
+        </div>
+      </section>
+
+      <section class="band" id="sequence" aria-labelledby="sequence-title">
+        <div class="wrap chapter-grid">
+          <p class="index"><span>02</span> Sequence</p>
+          <div>
+            <h2 id="sequence-title">What happens on each change</h2>
+            <p class="answer">
+              The same five steps, every time. The factory does not invent a second definition of done.
+            </p>
+          </div>
+          <p class="margin-note">
+            A person still decides to merge. The factory does not merge on its own.
+          </p>
+        </div>
+        <div class="wrap">
+          <ol class="steps">
+            <li>
+              <span class="step-no">01</span>
+              <span class="step-title">Request</span>
+              <p>A person states the outcome. The work does not start from a vague chat.</p>
+            </li>
+            <li>
+              <span class="step-no">02</span>
+              <span class="step-title">Checkout</span>
+              <p>The work runs in an isolated copy of the repository, with the tools the organization allows.</p>
+            </li>
+            <li>
+              <span class="step-no">03</span>
+              <span class="step-title">Checks</span>
+              <p>The repository's tests, lint, and policy run. A change that fails them does not move on.</p>
+            </li>
+            <li>
+              <span class="step-no">04</span>
+              <span class="step-title">Review</span>
+              <p>A person sees the diff, the check results, and the assumptions the work made.</p>
+            </li>
+            <li>
+              <span class="step-no">05</span>
+              <span class="step-title">Merge</span>
+              <p>A person merges only when those checks and that review are satisfied.</p>
+            </li>
+          </ol>
+          <p class="band-close">
+            The factory runs the checks the repository already names. When a check is wrong, fix it once. The next
+            change runs the fixed check.
+          </p>
+        </div>
+      </section>
+
+      <section class="chapter" id="place" aria-labelledby="place-title">
+        <div class="wrap chapter-grid">
+          <p class="index"><span>03</span> Place</p>
+          <div class="body">
+            <h2 id="place-title">Why build it in the organization</h2>
+            <p class="answer">
+              The rules that matter here are facts about this organization. A fix helps the next change only if the
+              organization owns the system that runs it.
+            </p>
+          </div>
+          <p class="margin-note">A vendor can rent you a workflow. It cannot own your rules.</p>
+        </div>
+        <div class="wrap">
+          <div class="options">
+            <article class="option">
+              <p class="stance-label">Local only</p>
+              <h3>Each team alone</h3>
+              <p class="stance">Fast for that team. Invisible to the rest.</p>
+              <p>
+                A team can write its own scripts this week. Those scripts fit local habits. They do not travel.
+                When the author leaves, the path leaves with them. An agent in the next repository starts with an
+                empty rule set.
+              </p>
+            </article>
+            <article class="option">
+              <p class="stance-label">Rented workflow</p>
+              <h3>A vendor platform</h3>
+              <p class="stance">Sooner to turn on. Built for a general customer.</p>
+              <p>
+                A product can arrive with a workflow already assembled, and with someone else maintaining the
+                machinery. It does not know which files this organization refuses to let an agent edit, which
+                checks must pass, or who may merge. When a rule does not fit, the exception waits on the vendor, or
+                the team works around the product. The record of how you ship sits in a system you do not control.
+              </p>
+            </article>
+            <article class="option ours">
+              <p class="stance-label">Keeps the rules here</p>
+              <h3>An internal factory</h3>
+              <p class="stance">Slower to start. Owned here.</p>
+              <p>
+                It needs a named owner and a small set of rules worth enforcing. In return, one set of checks
+                applies to every change that runs through it. A check that fails in production can be fixed once.
+                The next change runs the fixed check. Identity, data limits, and approval stay in the organization.
+                The people who feel a bad rule can change it.
+              </p>
+            </article>
+          </div>
+          <div class="note">
+            <p>
+              When a check fails for a real reason, the fix belongs in the factory. A script on one laptop cannot
+              pass that fix to the next team. A vendor ticket might, on the vendor's schedule.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="cost" aria-labelledby="cost-title">
+        <div class="wrap chapter-grid">
+          <p class="index"><span>04</span> Owner</p>
+          <div class="body">
+            <h2 id="cost-title">What ownership requires</h2>
+            <p class="answer">If no one will own it, do not build it. A factory without an owner is another script.</p>
+            <p>
+              This is a product, not a memo. Name an owner. Pick one repository. Use the checks you already trust.
+              Refuse one-off exceptions until that path is boring. Then move the next repository onto it.
+            </p>
+            <p>
+              That is the first version. It is smaller than a pitch that promises every team on day one. The smaller
+              version is the one that can be owned.
+            </p>
+            <h3>What changes for the people who ship</h3>
+            <p>
+              An engineer reviews the change, not the missing steps around it. A lead can see whether the same
+              checks were applied, instead of asking each team how they shipped. A new hire inherits the system. An
+              agent does too. Neither needs a tour of who to ask.
+            </p>
+          </div>
+          <p class="margin-note">Name one owner. Start with one repository and the checks you already trust.</p>
+        </div>
+      </section>
+
+      <section class="close" aria-labelledby="close-title">
+        <div class="wrap">
+          <h2 id="close-title">Build it here.</h2>
+          <p>
+            Keep the judgment in the organization. Start with one repository, one owner, and the checks you already
+            trust. When a check is wrong, fix it in the factory, and the next change runs the fix.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <p>Software factory. An internal brief.</p>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+  </body>
+</html>
