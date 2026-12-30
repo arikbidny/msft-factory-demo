@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Why build a software factory here</title>
+    <meta
+      name="description"
+      content="Why an organization needs a software factory, and why that factory should be built internally rather than left to each team or rented from a vendor."
+    />
+    <meta name="theme-color" content="#0a3a2b" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a3a2b'/%3E%3Crect x='6' y='8' width='4' height='16' fill='white'/%3E%3Crect x='14' y='12' width='4' height='12' fill='%2374e0a4'/%3E%3Crect x='22' y='9' width='4' height='15' fill='white'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#need">Skip to the case</a>
+    <nav class="page-nav" id="page-nav" aria-label="Page">
+      <a href="#need">The case</a>
+      <a href="#sequence">The sequence</a>
+      <a href="#place">Why here</a>
+    </nav>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title">
+        <svg class="change" viewBox="0 0 736 936" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+          <rect class="context" x="0" y="8" width="150" height="18" rx="9" />
+          <rect class="context" x="164" y="8" width="90" height="18" rx="9" />
+          <rect class="context" x="44" y="44" width="210" height="18" rx="9" />
+          <rect class="context" x="268" y="44" width="100" height="18" rx="9" />
+          <rect class="context" x="382" y="44" width="80" height="18" rx="9" />
+          <rect class="context" x="88" y="80" width="60" height="18" rx="9" />
+          <rect class="removed" x="88" y="116" width="230" height="18" rx="9" />
+          <rect class="removed" x="332" y="116" width="150" height="18" rx="9" />
+          <rect class="removed" x="496" y="116" width="70" height="18" rx="9" />
+          <rect class="removed" x="88" y="152" width="220" height="18" rx="9" />
+          <rect class="removed" x="322" y="152" width="230" height="18" rx="9" />
+          <rect class="added" x="88" y="188" width="140" height="18" rx="9" />
+          <rect class="added" x="242" y="188" width="110" height="18" rx="9" />
+          <rect class="added" x="88" y="224" width="140" height="18" rx="9" />
+          <rect class="added" x="132" y="260" width="60" height="18" rx="9" />
+          <rect class="added" x="206" y="260" width="260" height="18" rx="9" />
+          <rect class="context" x="88" y="296" width="140" height="18" rx="9" />
+          <rect class="context" x="242" y="296" width="120" height="18" rx="9" />
+          <rect class="context" x="44" y="332" width="150" height="18" rx="9" />
+          <rect class="context" x="208" y="332" width="150" height="18" rx="9" />
+          <rect class="added" x="44" y="368" width="80" height="18" rx="9" />
+          <rect class="added" x="138" y="368" width="250" height="18" rx="9" />
+          <rect class="added" x="88" y="404" width="180" height="18" rx="9" />
+          <rect class="added" x="282" y="404" width="220" height="18" rx="9" />
+          <rect class="context" x="88" y="440" width="110" height="18" rx="9" />
+          <rect class="context" x="212" y="440" width="130" height="18" rx="9" />
+          <rect class="context" x="44" y="476" width="140" height="18" rx="9" />
+          <rect class="context" x="198" y="476" width="80" height="18" rx="9" />
+          <rect class="context" x="292" y="476" width="230" height="18" rx="9" />
+          <rect class="removed" x="44" y="512" width="60" height="18" rx="9" />
+          <rect class="removed" x="118" y="512" width="150" height="18" rx="9" />
+          <rect class="added" x="44" y="548" width="220" height="18" rx="9" />
+          <rect class="added" x="278" y="548" width="120" height="18" rx="9" />
+          <rect class="added" x="88" y="584" width="190" height="18" rx="9" />
+          <rect class="added" x="292" y="584" width="250" height="18" rx="9" />
+          <rect class="added" x="556" y="584" width="150" height="18" rx="9" />
+          <rect class="added" x="88" y="620" width="200" height="18" rx="9" />
+          <rect class="added" x="302" y="620" width="110" height="18" rx="9" />
+          <rect class="added" x="426" y="620" width="130" height="18" rx="9" />
+          <rect class="added" x="44" y="656" width="140" height="18" rx="9" />
+          <rect class="added" x="198" y="656" width="70" height="18" rx="9" />
+          <rect class="context" x="0" y="692" width="70" height="18" rx="9" />
+          <rect class="context" x="44" y="728" width="260" height="18" rx="9" />
+          <rect class="context" x="318" y="728" width="140" height="18" rx="9" />
+          <rect class="context" x="472" y="728" width="220" height="18" rx="9" />
+          <rect class="removed" x="44" y="764" width="160" height="18" rx="9" />
+          <rect class="removed" x="218" y="764" width="100" height="18" rx="9" />
+          <rect class="removed" x="332" y="764" width="120" height="18" rx="9" />
+          <rect class="added" x="44" y="800" width="190" height="18" rx="9" />
+          <rect class="added" x="88" y="836" width="260" height="18" rx="9" />
+          <rect class="added" x="362" y="836" width="260" height="18" rx="9" />
+          <rect class="context" x="44" y="872" width="140" height="18" rx="9" />
+          <rect class="context" x="198" y="872" width="110" height="18" rx="9" />
+          <rect class="context" x="322" y="872" width="170" height="18" rx="9" />
+          <rect class="context" x="0" y="908" width="240" height="18" rx="9" />
+          <rect class="context" x="254" y="908" width="160" height="18" rx="9" />
+          <rect class="context" x="428" y="908" width="260" height="18" rx="9" />
+        </svg>
+        <div class="wrap hero-top">
+          <a class="brand" href="#top">Software factory</a>
+        </div>
+        <div class="wrap hero-grid">
+          <div>
+            <h1 id="page-title">The organization needs one way to ship a change.</h1>
+            <p class="lede">
+              Software work has two costs. One is making the change. The other is remembering how this
+              organization allows that change to ship. A software factory is the shared system for the second cost.
+            </p>
+            <nav class="contents" aria-label="On this page">
+              <ol>
+                <li><a href="#need">Why we need one</a></li>
+                <li><a href="#sequence">What it does</a></li>
+                <li><a href="#place">Why build it here</a></li>
+              </ol>
+            </nav>
+          </div>
+          <aside class="definition" id="definition" aria-label="Definition">
+            <div class="definition-card">
+            <p class="term">Software factory</p>
+            <p>
+              A system the organization owns. A request goes in. The allowed tools run. The repository's checks
+              run. A person reviews the result and decides whether to merge.
+            </p>
+          </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="chapter" id="need" aria-labelledby="need-title">
+        <div class="wrap chapter-grid">
+          <div>
+            <h2 id="need-title">Why the organization needs a software factory</h2>
+            <p class="margin-note">
+            If the path lives in people, every new engineer and every agent starts without a written path.
+          </p>
+          </div>
+          <div class="body">
+            <p class="answer">
+              The path to a mergeable change currently lives in people. That path does not scale to the next team,
+              or to an agent.
+            </p>
+            <h3>The path is the scarce thing</h3>
+            <p>
+              Ideas are not the constraint. A repeatable way to turn a request into a change that meets this
+              organization's rules is the constraint.
+            </p>
+            <p>
+              Today that way is scattered. One team knows which review is required. Another knows which tests
+              matter. A third keeps the release steps in a chat thread. A new engineer has to find all of it. An
+              agent has nothing to find unless someone wrote it down for that one repository.
+            </p>
+            <p>
+              The organization pays for this on every change. People wait while someone reconstructs the path.
+              Quality varies because teams use different checks. A lesson stays in the team that learned it.
+            </p>
+            <h3>Agents raise the cost of a missing path</h3>
+            <p>
+              Coding agents can draft changes faster than a team can review them from memory. Speed without a
+              shared definition of done multiplies inconsistency. Human work and agent work need the same checks
+              before anyone is asked to merge.
+            </p>
+            <p>
+              A factory is that shared definition, running. It takes a requested outcome through an isolated
+              checkout, the repository's own checks, and a human review.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="sequence" aria-labelledby="sequence-title">
+        <div class="wrap chapter-grid">
+          <div>
+            <h2 id="sequence-title">What happens on each change</h2>
+            <p class="margin-note">
+            A person still decides to merge. The factory does not merge on its own.
+          </p>
+          </div>
+          <div class="body">
+            <p class="answer">
+              The same five steps, every time. The factory does not invent a second definition of done.
+            </p>
+          </div>
+        </div>
+        <div class="wrap">
+          <ol class="steps">
+            <li>
+              <span class="step-no">01</span>
+              <span class="step-title">Request</span>
+              <p>A person states the outcome. The work does not start from a vague chat.</p>
+            </li>
+            <li>
+              <span class="step-no">02</span>
+              <span class="step-title">Checkout</span>
+              <p>The work runs in an isolated copy of the repository, with the tools the organization allows.</p>
+            </li>
+            <li>
+              <span class="step-no">03</span>
+              <span class="step-title">Checks</span>
+              <p>The repository's tests, lint, and policy run. A change that fails them does not move on.</p>
+            </li>
+            <li>
+              <span class="step-no">04</span>
+              <span class="step-title">Review</span>
+              <p>A person sees the diff, the check results, and the assumptions the work made.</p>
+            </li>
+            <li>
+              <span class="step-no">05</span>
+              <span class="step-title">Merge</span>
+              <p>A person merges only when those checks and that review are satisfied.</p>
+            </li>
+          </ol>
+          <p class="band-close">
+            The factory runs the checks the repository already names. When a check is wrong, fix it once. The next
+            change runs the fixed check.
+          </p>
+        </div>
+      </section>
+
+      <section class="chapter" id="place" aria-labelledby="place-title">
+        <div class="wrap chapter-grid">
+          <div>
+            <h2 id="place-title">Why build it in the organization</h2>
+            <p class="margin-note">A vendor can rent you a workflow. It cannot own your rules.</p>
+          </div>
+          <div class="body">
+            <p class="answer">
+              The rules that matter here are facts about this organization. A fix helps the next change only if the
+              organization owns the system that runs it.
+            </p>
+          </div>
+        </div>
+        <div class="wrap">
+          <div class="options">
+            <article class="option">
+              <h3>Each team alone</h3>
+              <p class="stance">Local only. Fast for that team. Invisible to the rest.</p>
+              <p>
+                A team can write its own scripts this week. Those scripts fit local habits. They do not travel.
+                When the author leaves, the path leaves with them. An agent in the next repository starts with an
+                empty rule set.
+              </p>
+            </article>
+            <article class="option">
+              <h3>A vendor platform</h3>
+              <p class="stance">Rented workflow. Sooner to turn on. Built for a general customer.</p>
+              <p>
+                A product can arrive with a workflow already assembled, and with someone else maintaining the
+                machinery. It does not know which files this organization refuses to let an agent edit, which
+                checks must pass, or who may merge. When a rule does not fit, the exception waits on the vendor, or
+                the team works around the product. The record of how you ship sits in a system you do not control.
+              </p>
+            </article>
+            <article class="option ours">
+              <h3>An internal factory</h3>
+              <p class="stance">Keeps the rules here. Slower to start. Owned here.</p>
+              <p>
+                It needs a named owner and a small set of rules worth enforcing. In return, one set of checks
+                applies to every change that runs through it. A check that fails in production can be fixed once.
+                The next change runs the fixed check. Identity, data limits, and approval stay in the organization.
+                The people who feel a bad rule can change it.
+              </p>
+            </article>
+          </div>
+          <div class="note">
+            <p>
+              When a check fails for a real reason, the fix belongs in the factory. A script on one laptop cannot
+              pass that fix to the next team. A vendor ticket might, on the vendor's schedule.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="cost" aria-labelledby="cost-title">
+        <div class="wrap chapter-grid">
+          <div>
+            <h2 id="cost-title">What ownership requires</h2>
+            <p class="margin-note">Name one owner. Start with one repository and the checks you already trust.</p>
+          </div>
+          <div class="body">
+            <p class="answer">If no one will own it, do not build it. A factory without an owner is another script.</p>
+            <p>
+              This is a product, not a memo. Name an owner. Pick one repository. Use the checks you already trust.
+              Refuse one-off exceptions until that path is boring. Then move the next repository onto it.
+            </p>
+            <p>
+              That is the first version. It is smaller than a pitch that promises every team on day one. The smaller
+              version is the one that can be owned.
+            </p>
+            <h3>What changes for the people who ship</h3>
+            <p>
+              An engineer reviews the change, not the missing steps around it. A lead can see whether the same
+              checks were applied, instead of asking each team how they shipped. A new hire inherits the system. An
+              agent does too. Neither needs a tour of who to ask.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="close" aria-labelledby="close-title">
+        <div class="wrap">
+          <h2 id="close-title">Build it here.</h2>
+          <p>
+            Keep the judgment in the organization. Start with one repository, one owner, and the checks you already
+            trust. When a check is wrong, fix it in the factory, and the next change runs the fix.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <p>Software factory. An internal brief.</p>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

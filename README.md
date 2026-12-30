@@ -8,4 +8,20 @@ The brief compares team-owned scripts, a vendor platform, and a shared internal 
 
 ## Open the page locally
 
-Open `index.html` in a web browser. The page contains its content and styles in one HTML file and requires no build step or backend.
+Open `index.html` in a web browser. The page contains its content, styles, scripts, and font in one HTML file. It needs no build step, backend, or network connection to view.
+
+## Edit the page
+
+`index.html` in the root is build output. Do not edit it by hand. Edit the source in `site/`, then rebuild:
+
+```bash
+cd site
+npm ci
+npm run build
+```
+
+- `site/index.html` holds the page's text.
+- `site/src/styles.css` holds the design.
+- `site/src/main.tsx` mounts the glass navigation and the glass definition card. It repeats the text of both, so change that text in both files.
+
+The files in `site/src/components/liquid-glass/` are unmodified copies from [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) at commit `64e8148` (MIT). Do not edit them. Without scripts, the page shows plain links and a plain card in their place.
