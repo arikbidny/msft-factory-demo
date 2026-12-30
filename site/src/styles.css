@@ -1,0 +1,508 @@
+/* The page's own rules sit in `page`: at runtime React puts the kit's `components` layer first, below `base`. */
+@layer components, theme, base, page, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
+
+/* The page has one light theme, so the kit's dark: classes must not follow the system setting. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@layer base {
+  :root {
+    --page: #f1f6f3;
+    --ink: #0b2a20;
+    --ink-soft: #3c564c;
+    --line: #c6d5cd;
+    --pine: #0a3a2b;
+    --pine-soft: #c4dacf;
+    --pine-line: #2f6350;
+    --added: #74e0a4;
+    --removed: #ff7d63;
+    --link: #08694a;
+    --wrap: min(74rem, calc(100% - 3rem));
+    --measure: 64ch;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border: 0 solid;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ol {
+    margin: 0;
+    padding: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--link);
+    text-underline-offset: 0.2em;
+  }
+
+  ::selection {
+    background: var(--added);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--removed);
+    outline-offset: 3px;
+  }
+}
+
+@layer page {
+  .wrap {
+    width: var(--wrap);
+    margin-inline: auto;
+  }
+
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 20;
+    padding: 0.5rem 0.9rem;
+    border-radius: 0.5rem;
+    background: var(--page);
+    color: var(--ink);
+  }
+
+  .skip:focus {
+    top: 1rem;
+  }
+
+  .page-nav {
+    position: fixed;
+    top: 1rem;
+    right: max(1.5rem, calc((100% - 74rem) / 2));
+    z-index: 10;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .page-nav a {
+    text-decoration: none;
+  }
+
+  /* The plain links stand in until the glass mounts, and stay when scripts are off. */
+  .page-nav > a:not([data-glass-host]) {
+    display: inline-flex;
+    align-items: center;
+    height: 2.5rem;
+    padding-inline: 1.25rem;
+    border-radius: 999px;
+    background: var(--page);
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--pine);
+    color: white;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    height: 4.5rem;
+  }
+
+  .brand {
+    color: white;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: center;
+    min-height: min(42rem, calc(100svh - 4.5rem));
+    padding-block: 3rem 5rem;
+  }
+
+  h1 {
+    max-width: 11em;
+    font-size: clamp(2.75rem, 5.6vw, 4.75rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .lede {
+    max-width: 52ch;
+    margin-top: 1.75rem;
+    color: var(--pine-soft);
+    font-size: 1.1875rem;
+    line-height: 1.55;
+  }
+
+  .contents ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    margin-top: 2rem;
+    list-style: none;
+  }
+
+  .contents a {
+    color: white;
+    text-decoration-color: var(--added);
+    text-decoration-thickness: 2px;
+  }
+
+  .change {
+    position: absolute;
+    top: 0;
+    left: 58%;
+    z-index: -1;
+    height: 100%;
+    width: 46rem;
+  }
+
+  .change .context {
+    fill: var(--pine-line);
+  }
+
+  .change .added {
+    fill: var(--added);
+  }
+
+  .change .removed {
+    fill: var(--removed);
+  }
+
+  .definition-card {
+    padding: 2rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .definition-card .term {
+    margin-bottom: 0.6rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  .definition > .definition-card:not([data-glass-host]) {
+    border-radius: 28px;
+    background: var(--page);
+    color: var(--ink);
+  }
+
+  .chapter {
+    padding-block: 6.5rem;
+  }
+
+  .chapter + .chapter {
+    padding-top: 0;
+  }
+
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 1.5rem 4rem;
+    align-items: start;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 3.4vw, 2.875rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+  }
+
+  .margin-note {
+    max-width: 34ch;
+    margin-top: 1.25rem;
+    color: var(--ink-soft);
+  }
+
+  .answer {
+    max-width: 36em;
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  .body h3 {
+    margin-top: 2.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .body h3 + p {
+    margin-top: 0.5rem;
+  }
+
+  .body p:not(.answer) {
+    max-width: var(--measure);
+    color: var(--ink-soft);
+  }
+
+  .body p + p {
+    margin-top: 1rem;
+  }
+
+  .band {
+    padding-block: 6rem;
+    background: var(--pine);
+    color: white;
+  }
+
+  .band .margin-note,
+  .steps p {
+    color: var(--pine-soft);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-top: 4rem;
+    list-style: none;
+  }
+
+  .steps li {
+    padding: 1.25rem 1.5rem 0 0;
+    border-top: 6px solid var(--pine-line);
+  }
+
+  .steps li:last-child {
+    border-top-color: var(--added);
+  }
+
+  .step-no {
+    display: block;
+    color: var(--added);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .step-title {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .steps p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .band-close {
+    max-width: 38em;
+    margin-top: 3.5rem;
+    font-size: 1.25rem;
+    line-height: 1.45;
+  }
+
+  .options {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.25fr;
+    gap: 2.5rem;
+    margin-top: 4rem;
+  }
+
+  .option {
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .option.ours {
+    padding: 1.75rem 2rem 2.25rem;
+    border-top: 0;
+    border-radius: 1.25rem;
+    background: var(--added);
+  }
+
+  .option h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .stance {
+    margin-block: 0.5rem 1rem;
+    font-weight: 600;
+  }
+
+  .option p:not(.stance) {
+    color: var(--ink-soft);
+  }
+
+  .option.ours p:not(.stance) {
+    color: var(--ink);
+  }
+
+  .note {
+    max-width: var(--measure);
+    margin-top: 3rem;
+    font-size: 1.125rem;
+  }
+
+  .close {
+    padding-block: 6rem;
+    background: var(--pine);
+    color: white;
+  }
+
+  .close h2 {
+    font-size: clamp(2.75rem, 5.6vw, 4.75rem);
+    letter-spacing: -0.04em;
+  }
+
+  .close p {
+    max-width: 52ch;
+    margin-top: 1.5rem;
+    color: var(--pine-soft);
+    font-size: 1.1875rem;
+  }
+
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.75rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 60rem) {
+    .hero-grid,
+    .chapter-grid,
+    .options,
+    .steps {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-grid {
+      gap: 5rem;
+      min-height: 0;
+      padding-block: 2.5rem 5rem;
+    }
+
+    .change {
+      top: auto;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 18rem;
+    }
+
+    .chapter,
+    .band,
+    .close {
+      padding-block: 4.5rem;
+    }
+
+    .steps {
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .options {
+      margin-top: 2.5rem;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    :root {
+      --wrap: calc(100% - 2.5rem);
+    }
+
+    .page-nav {
+      top: auto;
+      right: 0;
+      bottom: 1rem;
+      left: 0;
+      justify-content: center;
+    }
+
+    .page-nav > a:not([data-glass-host]) {
+      padding-inline: 0.75rem;
+    }
+
+    .change {
+      height: 25rem;
+    }
+
+    .site-footer {
+      padding-bottom: 4rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  @media print {
+    .page-nav,
+    .skip,
+    .change,
+    .site-footer a,
+    [data-glass-host] canvas {
+      display: none !important;
+    }
+
+    /* Colours only: the screen rules they replace are more specific. */
+    *,
+    .definition-card {
+      background: none !important;
+      box-shadow: none !important;
+      color: black !important;
+    }
+
+    .hero-grid {
+      min-height: 0;
+    }
+
+    .definition-card {
+      padding-inline: 0;
+    }
+  }
+}
