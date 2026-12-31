@@ -10,6 +10,10 @@ The brief compares team-owned scripts, a vendor platform, and a shared internal 
 
 Open `index.html` in a web browser. The page contains its content, styles, scripts, and font in one HTML file. It needs no build step, backend, or network connection to view.
 
+## Preview a pull request
+
+The `preview` command in `.factory/setup.json` serves the pull request's `index.html` in the factory's Preview tab. It does not rebuild the page, so run the build below after a change in `site/`.
+
 ## Edit the page
 
 `index.html` in the root is build output. Do not edit it by hand. Edit the source in `site/`, then rebuild:
