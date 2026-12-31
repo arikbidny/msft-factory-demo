@@ -1,4 +1,8 @@
 {
   "setup": [],
-  "checks": {}
+  "checks": {},
+  "preview": {
+    "command": "node -e 'require(\"http\").createServer((req, res) => require(\"fs\").readFile(\"index.html\", (err, page) => { res.writeHead(err ? 500 : 200, { \"content-type\": \"text/html; charset=utf-8\" }); res.end(err ? \"index.html is missing\" : page); })).listen(process.env.PORT, process.env.HOST)'",
+    "port": 3000
+  }
 }
