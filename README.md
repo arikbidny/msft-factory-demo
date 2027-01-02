@@ -24,7 +24,7 @@ npm ci
 npm run build
 ```
 
-- `site/index.html` holds the page's text.
+- `site/index.html` holds the page's text and the hero illustration.
 - `site/src/styles.css` holds the design.
 - `site/src/main.tsx` mounts the glass navigation and the glass definition card. It repeats the text of both, so change that text in both files.
 

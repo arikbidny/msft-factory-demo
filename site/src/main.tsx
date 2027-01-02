@@ -30,9 +30,12 @@ mount(
   )),
 )
 
+/** The card lies on plain pine, where the kit's own grey tint looks muddy. */
+const pineGlass = { dark: { tintColor: '#1f5f49' } }
+
 mount(
   'definition',
-  <GlassCard className="definition-card">
+  <GlassCard className="definition-card" optics={pineGlass}>
     <p className="term">Software factory</p>
     <p>
       A system the organization owns. A request goes in. The allowed tools run. The repository's checks run. A
