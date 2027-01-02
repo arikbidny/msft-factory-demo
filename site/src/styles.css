@@ -9,16 +9,16 @@
 
 @layer base {
   :root {
-    --page: #f7f2f8;
-    --ink: #2a102e;
-    --ink-soft: #5c4561;
-    --line: #dccfe0;
-    --plum: #3b1740;
-    --plum-soft: #e0cce4;
-    --plum-line: #6b4272;
-    --added: #f5a3c7;
-    --removed: #ffd166;
-    --link: #8a2464;
+    --page: #faf9f5;
+    --ink: #141413;
+    --ink-soft: #5e5d59;
+    --line: #dedcd1;
+    --slate: #262624;
+    --slate-soft: #d1cfc5;
+    --slate-line: #4d4c48;
+    --added: #d97757;
+    --removed: #ebdbbc;
+    --link: #a14a2f;
     --wrap: min(74rem, calc(100% - 3rem));
     --measure: 64ch;
   }
@@ -75,8 +75,8 @@
   :focus-visible {
     outline: 3px solid var(--removed);
     outline-offset: 3px;
-    /* Yellow alone is faint on the pale page, so a plum ring fills the gap. */
-    box-shadow: 0 0 0 3px var(--plum);
+    /* Oat alone is faint on the pale page, so a slate ring fills the gap. */
+    box-shadow: 0 0 0 3px var(--slate);
   }
 }
 
@@ -131,7 +131,7 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: var(--plum);
+    background: var(--slate);
     color: white;
   }
 
@@ -169,7 +169,7 @@
   .lede {
     max-width: 52ch;
     margin-top: 1.75rem;
-    color: var(--plum-soft);
+    color: var(--slate-soft);
     font-size: 1.1875rem;
     line-height: 1.55;
   }
@@ -198,7 +198,7 @@
   }
 
   .change .context {
-    fill: var(--plum-line);
+    fill: var(--slate-line);
   }
 
   .change .added {
@@ -295,13 +295,13 @@
 
   .band {
     padding-block: 6rem;
-    background: var(--plum);
+    background: var(--slate);
     color: white;
   }
 
   .band .margin-note,
   .steps p {
-    color: var(--plum-soft);
+    color: var(--slate-soft);
   }
 
   .steps {
@@ -314,7 +314,7 @@
   .steps li {
     position: relative;
     padding: 1.25rem 1.5rem 0 0;
-    border-top: 6px solid var(--plum-line);
+    border-top: 6px solid var(--slate-line);
   }
 
   .steps li:last-child {
@@ -324,7 +324,7 @@
   /* motion.ts takes --run from 0 to 1, and each step fills over its own fifth of it. */
   .steps.tracked li {
     --reached: clamp(0, var(--run, 0) * 5 - var(--step), 1);
-    border-top-color: var(--plum-line);
+    border-top-color: var(--slate-line);
   }
 
   .steps li:nth-child(1) { --step: 0; }
@@ -344,7 +344,7 @@
   }
 
   .steps.tracked .step-no {
-    color: color-mix(in srgb, var(--added) calc(var(--reached) * 100%), var(--plum-soft));
+    color: color-mix(in srgb, var(--added) calc(var(--reached) * 100%), var(--slate-soft));
   }
 
   .step-no {
@@ -421,7 +421,7 @@
 
   .close {
     padding-block: 6rem;
-    background: var(--plum);
+    background: var(--slate);
     color: white;
   }
 
@@ -433,7 +433,7 @@
   .close p {
     max-width: 52ch;
     margin-top: 1.5rem;
-    color: var(--plum-soft);
+    color: var(--slate-soft);
     font-size: 1.1875rem;
   }
 
