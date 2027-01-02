@@ -9,16 +9,16 @@
 
 @layer base {
   :root {
-    --page: #f1f6f3;
-    --ink: #0b2a20;
-    --ink-soft: #3c564c;
-    --line: #c6d5cd;
-    --pine: #0a3a2b;
-    --pine-soft: #c4dacf;
-    --pine-line: #2f6350;
-    --added: #74e0a4;
-    --removed: #ff7d63;
-    --link: #08694a;
+    --page: #f7f2f8;
+    --ink: #2a102e;
+    --ink-soft: #5c4561;
+    --line: #dccfe0;
+    --plum: #3b1740;
+    --plum-soft: #e0cce4;
+    --plum-line: #6b4272;
+    --added: #f5a3c7;
+    --removed: #ffd166;
+    --link: #8a2464;
     --wrap: min(74rem, calc(100% - 3rem));
     --measure: 64ch;
   }
@@ -75,6 +75,8 @@
   :focus-visible {
     outline: 3px solid var(--removed);
     outline-offset: 3px;
+    /* Yellow alone is faint on the pale page, so a plum ring fills the gap. */
+    box-shadow: 0 0 0 3px var(--plum);
   }
 }
 
@@ -129,7 +131,7 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: var(--pine);
+    background: var(--plum);
     color: white;
   }
 
@@ -167,7 +169,7 @@
   .lede {
     max-width: 52ch;
     margin-top: 1.75rem;
-    color: var(--pine-soft);
+    color: var(--plum-soft);
     font-size: 1.1875rem;
     line-height: 1.55;
   }
@@ -196,7 +198,7 @@
   }
 
   .change .context {
-    fill: var(--pine-line);
+    fill: var(--plum-line);
   }
 
   .change .added {
@@ -293,13 +295,13 @@
 
   .band {
     padding-block: 6rem;
-    background: var(--pine);
+    background: var(--plum);
     color: white;
   }
 
   .band .margin-note,
   .steps p {
-    color: var(--pine-soft);
+    color: var(--plum-soft);
   }
 
   .steps {
@@ -312,7 +314,7 @@
   .steps li {
     position: relative;
     padding: 1.25rem 1.5rem 0 0;
-    border-top: 6px solid var(--pine-line);
+    border-top: 6px solid var(--plum-line);
   }
 
   .steps li:last-child {
@@ -322,7 +324,7 @@
   /* motion.ts takes --run from 0 to 1, and each step fills over its own fifth of it. */
   .steps.tracked li {
     --reached: clamp(0, var(--run, 0) * 5 - var(--step), 1);
-    border-top-color: var(--pine-line);
+    border-top-color: var(--plum-line);
   }
 
   .steps li:nth-child(1) { --step: 0; }
@@ -342,7 +344,7 @@
   }
 
   .steps.tracked .step-no {
-    color: color-mix(in srgb, var(--added) calc(var(--reached) * 100%), var(--pine-soft));
+    color: color-mix(in srgb, var(--added) calc(var(--reached) * 100%), var(--plum-soft));
   }
 
   .step-no {
@@ -419,7 +421,7 @@
 
   .close {
     padding-block: 6rem;
-    background: var(--pine);
+    background: var(--plum);
     color: white;
   }
 
@@ -431,7 +433,7 @@
   .close p {
     max-width: 52ch;
     margin-top: 1.5rem;
-    color: var(--pine-soft);
+    color: var(--plum-soft);
     font-size: 1.1875rem;
   }
 
