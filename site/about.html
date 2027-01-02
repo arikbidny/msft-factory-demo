@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About the software factory</title>
+    <meta
+      name="description"
+      content="What a software factory is, how a change moves through it, and what people still decide."
+    />
+    <meta name="theme-color" content="#3b1740" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%233b1740'/%3E%3Crect x='6' y='8' width='4' height='16' fill='white'/%3E%3Crect x='14' y='12' width='4' height='12' fill='%23f5a3c7'/%3E%3Crect x='22' y='9' width='4' height='15' fill='white'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="wrap hero-top">
+          <a class="brand" href="index.html">Software factory</a>
+        </div>
+        <div class="wrap about-intro">
+          <h1 id="page-title">About the software factory</h1>
+          <p class="lede">
+            A software factory is a system the organization owns for shipping changes. It takes a request through
+            the same steps every time, whether an engineer or a coding agent does the work.
+          </p>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="steps-title">
+        <div class="wrap">
+          <h2 id="steps-title">How a change moves through it</h2>
+          <ol class="steps">
+            <li>
+              <span class="step-no">01</span>
+              <span class="step-title">Request</span>
+              <p>A person states the outcome they want.</p>
+            </li>
+            <li>
+              <span class="step-no">02</span>
+              <span class="step-title">Checkout</span>
+              <p>The work runs in an isolated copy of the repository, with the tools the organization allows.</p>
+            </li>
+            <li>
+              <span class="step-no">03</span>
+              <span class="step-title">Checks</span>
+              <p>The repository's own tests, lint and policy run. A change that fails them does not move on.</p>
+            </li>
+            <li>
+              <span class="step-no">04</span>
+              <span class="step-title">Review</span>
+              <p>A person sees the diff, the check results and the assumptions the work made.</p>
+            </li>
+            <li>
+              <span class="step-no">05</span>
+              <span class="step-title">Merge</span>
+              <p>A person merges only when the checks and the review are satisfied.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="chapter" aria-labelledby="people-title">
+        <div class="wrap chapter-grid">
+          <h2 id="people-title">What people still decide</h2>
+          <div class="body">
+            <p class="answer">
+              People decide what to ask for, which rules and checks apply, and whether a change merges.
+            </p>
+            <p>
+              The factory does not merge on its own. When a check is wrong, people fix it once, and the next change
+              runs the fixed check.
+            </p>
+            <a class="about-next" href="index.html">Read why to build one here</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
