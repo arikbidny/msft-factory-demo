@@ -24,9 +24,9 @@ npm ci
 npm run build
 ```
 
-- `site/index.html` holds the page's text.
+- `site/index.html` holds the page's text and the hero illustration.
 - `site/src/styles.css` holds the design.
 - `site/src/main.tsx` mounts the glass navigation and the glass definition card. It repeats the text of both, so change that text in both files.
-- `site/src/motion.ts` runs the page's motion with [Framer Motion](https://motion.dev): the hero's diff writes itself, a rail fills along the five steps as you scroll, and the internal factory's panel fills in. Readers who ask for reduced motion, or have scripts off, get the finished page without motion.
+- `site/src/motion.ts` runs the page's motion with [Framer Motion](https://motion.dev): the hero's changes run through the factory, a rail fills along the five steps as you scroll, and the internal factory's panel fills in. Readers who ask for reduced motion, or have scripts off, get the finished page without motion.
 
 The files in `site/src/components/liquid-glass/` are unmodified copies from [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) at commit `64e8148` (MIT). Do not edit them. Without scripts, the page shows plain links and a plain card in their place.
