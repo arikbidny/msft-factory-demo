@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { GlassButton } from '@/components/liquid-glass/glass-button'
 import { GlassCard } from '@/components/liquid-glass/glass-card'
 import { GlassSurfaceProvider } from '@/components/liquid-glass/glass-surface'
+import { startMotion } from './motion'
 import './styles.css'
 
 const links = [
@@ -43,3 +44,5 @@ mount(
     </p>
   </GlassCard>,
 )
+
+startMotion()

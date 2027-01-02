@@ -243,6 +243,13 @@
     }
   }
 
+  /* motion.ts sets data-running once the page draws at speed, so the run is not over before it is seen. */
+  @media (scripting: enabled) {
+    .factory:not([data-running]) :is(.stopped, .shipped) rect {
+      animation-play-state: paused;
+    }
+  }
+
   .definition-card {
     padding: 2rem;
     font-size: 1.125rem;
@@ -339,12 +346,39 @@
   }
 
   .steps li {
+    position: relative;
     padding: 1.25rem 1.5rem 0 0;
     border-top: 6px solid var(--plum-line);
   }
 
   .steps li:last-child {
     border-top-color: var(--added);
+  }
+
+  /* motion.ts takes --run from 0 to 1, and each step fills over its own fifth of it. */
+  .steps.tracked li {
+    --reached: clamp(0, var(--run, 0) * 5 - var(--step), 1);
+    border-top-color: var(--plum-line);
+  }
+
+  .steps li:nth-child(1) { --step: 0; }
+  .steps li:nth-child(2) { --step: 1; }
+  .steps li:nth-child(3) { --step: 2; }
+  .steps li:nth-child(4) { --step: 3; }
+  .steps li:nth-child(5) { --step: 4; }
+
+  .steps.tracked li::before {
+    content: '';
+    position: absolute;
+    inset: -6px 0 auto;
+    height: 6px;
+    background: var(--added);
+    transform: scaleX(var(--reached));
+    transform-origin: left;
+  }
+
+  .steps.tracked .step-no {
+    color: color-mix(in srgb, var(--added) calc(var(--reached) * 100%), var(--plum-soft));
   }
 
   .step-no {
@@ -390,7 +424,7 @@
     padding: 1.75rem 2rem 2.25rem;
     border-top: 0;
     border-radius: 1.25rem;
-    background: var(--added);
+    background: linear-gradient(var(--added), var(--added)) no-repeat 0 0 / var(--fill, 100%) 100%;
   }
 
   .option h3 {
@@ -518,6 +552,7 @@
     .skip,
     .factory,
     .site-footer a,
+    .steps li::before,
     [data-glass-host] canvas {
       display: none !important;
     }
