@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build"
+    "build": "tsc --noEmit && vite build && vite build --config vite.about.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/schibsted-grotesk": "6.0.1",
